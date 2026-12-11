@@ -1,0 +1,4 @@
+Business interpretation must remain descriptive:
+The analysis should discuss turnover, profitability, liquidity, leverage, asset structure,
+quarterly patterns, company-level differences, macroeconomic associations, and possible
+modeling variables. No causal claims or company rankings should be made from EDA alone.

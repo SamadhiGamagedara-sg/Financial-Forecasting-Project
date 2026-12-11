@@ -1,0 +1,19 @@
+QUARTERLY PANEL EDA - FACTUAL SUMMARY
+============================================================
+Dataset shape: (500, 37)
+Companies: 5
+Year range: 2001 to 2025
+Quarter values: [1, 2, 3, 4]
+Total missing values: 0
+Duplicate panel observations: 0
+
+Interpretation guidance:
+- Company-level distributions should be interpreted as observed differences, not rankings.
+- Correlations indicate association and do not establish causality.
+- Outliers were identified but not automatically removed.
+- Macro variables are shared across companies for each period; effective time variation is lower than row count.
+- Altman distress categories were not imposed without documented methodology and thresholds.
+
+ML boundary:
+Clean panel data -> define Turnover target -> chronological train/validation/test split ->
+fit preprocessing on training only -> transform validation/test -> feature selection -> model training -> evaluation.
