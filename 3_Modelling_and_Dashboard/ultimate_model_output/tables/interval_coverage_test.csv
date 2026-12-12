@@ -1,0 +1,7 @@
+Target,Nominal_%,Coverage_%,n
+Turnover,80,64.0,100
+Turnover,95,78.0,100
+EBIT,80,71.0,100
+EBIT,95,80.0,100
+PAT,80,53.0,100
+PAT,95,70.0,100

@@ -1,0 +1,16 @@
+Target,Year,Re-selected model,Params,CV WAPE at selection,Guardrail baseline
+Turnover,2021,Lasso,"{""alpha"": 0.01}",9.599151820554697,SeasonalGrowthMedian5Y
+Turnover,2022,Extra Trees,"{""max_depth"": 8, ""max_features"": 0.7, ""min_samples_leaf"": 3, ""n_estimators"": 120}",10.235279560797753,SeasonalGrowthMedian5Y
+Turnover,2023,Extra Trees,"{""max_depth"": 8, ""max_features"": 0.7, ""min_samples_leaf"": 3, ""n_estimators"": 120}",11.49267434843729,SeasonalGrowthMedian5Y
+Turnover,2024,ETS,"{""damped_trend"": true, ""seasonal"": 4, ""trend"": true}",14.840824385636406,SeasonalGrowthLastYear
+Turnover,2025,SeasonalGrowthLastYear,{},16.36900310343999,SeasonalGrowthLastYear
+EBIT,2021,Extra Trees,"{""max_depth"": 8, ""max_features"": 0.7, ""min_samples_leaf"": 3, ""n_estimators"": 120}",12.97620997828014,SeasonalGrowthMedian5Y
+EBIT,2022,Extra Trees,"{""max_depth"": 8, ""max_features"": 0.7, ""min_samples_leaf"": 3, ""n_estimators"": 120}",15.66397733548834,SeasonalGrowthMedian5Y
+EBIT,2023,Extra Trees,"{""max_depth"": 8, ""max_features"": 0.7, ""min_samples_leaf"": 3, ""n_estimators"": 120}",27.856343896725427,SeasonalGrowthMedian5Y
+EBIT,2024,ETS,"{""damped_trend"": true, ""seasonal"": 4, ""trend"": true}",27.797098440800717,SeasonalGrowthMedian5Y
+EBIT,2025,ETS,"{""damped_trend"": true, ""seasonal"": 4, ""trend"": true}",32.781961677765295,SeasonalGrowthMedian5Y
+PAT,2021,Extra Trees,"{""max_depth"": 8, ""max_features"": 0.7, ""min_samples_leaf"": 3, ""n_estimators"": 120}",14.71393725408913,SeasonalGrowthMedian5Y
+PAT,2022,Extra Trees,"{""max_depth"": 8, ""max_features"": 0.7, ""min_samples_leaf"": 3, ""n_estimators"": 120}",18.583625226562905,SeasonalGrowthMedian5Y
+PAT,2023,Lasso,"{""alpha"": 0.003}",39.86456269274134,SeasonalGrowthLastYear
+PAT,2024,Lasso,"{""alpha"": 0.003}",36.99118342348458,SeasonalGrowthLastYear
+PAT,2025,Lasso,"{""alpha"": 0.003}",45.601365100486035,SeasonalGrowthLastYear

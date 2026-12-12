@@ -1,0 +1,241 @@
+{
+  "dataset": "FINAL_MODEL_READY_CLEANED_DATASET.csv",
+  "rows": 500,
+  "companies": 5,
+  "features": [
+    "log_turnover",
+    "log_assets",
+    "log_inventory",
+    "log_debtors",
+    "cash_to_assets",
+    "asset_turnover",
+    "working_capital_to_assets",
+    "gp_margin",
+    "ebit_margin",
+    "pat_margin",
+    "finance_cost_ratio",
+    "tax_ratio",
+    "inventory_to_sales",
+    "debtors_to_sales",
+    "liab_to_assets",
+    "current_ROA_Pct",
+    "current_ROE_Pct",
+    "current_Current_Ratio",
+    "current_Debt_to_Equity",
+    "current_Altman_Z_Score",
+    "Turnover_lag1",
+    "Turnover_lag2",
+    "Turnover_lag4",
+    "Turnover_qoq_growth",
+    "Turnover_yoy_growth",
+    "Turnover_roll4_mean",
+    "Turnover_roll8_mean",
+    "Gross_Profit_lag1",
+    "Gross_Profit_lag2",
+    "Gross_Profit_lag4",
+    "Gross_Profit_qoq_growth",
+    "Gross_Profit_yoy_growth",
+    "Gross_Profit_roll4_mean",
+    "Gross_Profit_roll8_mean",
+    "EBIT_lag1",
+    "EBIT_lag2",
+    "EBIT_lag4",
+    "EBIT_qoq_growth",
+    "EBIT_yoy_growth",
+    "EBIT_roll4_mean",
+    "EBIT_roll8_mean",
+    "Profit_After_Tax_lag1",
+    "Profit_After_Tax_lag2",
+    "Profit_After_Tax_lag4",
+    "Profit_After_Tax_qoq_growth",
+    "Profit_After_Tax_yoy_growth",
+    "Profit_After_Tax_roll4_mean",
+    "Profit_After_Tax_roll8_mean",
+    "Total_Assets_lag1",
+    "Total_Assets_lag2",
+    "Total_Assets_lag4",
+    "Total_Assets_qoq_growth",
+    "Total_Assets_yoy_growth",
+    "Total_Assets_roll4_mean",
+    "Total_Assets_roll8_mean",
+    "Working_Capital_lag1",
+    "Working_Capital_lag2",
+    "Working_Capital_lag4",
+    "Working_Capital_qoq_growth",
+    "Working_Capital_yoy_growth",
+    "Working_Capital_roll4_mean",
+    "Working_Capital_roll8_mean",
+    "gp_margin_lag1",
+    "gp_margin_lag4",
+    "ebit_margin_lag1",
+    "ebit_margin_lag4",
+    "pat_margin_lag1",
+    "pat_margin_lag4",
+    "current_ratio_lag1",
+    "current_ratio_lag4",
+    "debt_to_equity_lag1",
+    "debt_to_equity_lag4",
+    "altman_z_lag1",
+    "altman_z_lag4",
+    "Inflation_Rate_lag1",
+    "Inflation_Rate_lag4",
+    "Inflation_Rate_change_lag1",
+    "GDP_Growth_lag1",
+    "GDP_Growth_lag4",
+    "GDP_Growth_change_lag1",
+    "Lending_Rate_lag1",
+    "Lending_Rate_lag4",
+    "Lending_Rate_change_lag1",
+    "Exchange_Rate_lag1",
+    "Exchange_Rate_lag4",
+    "Exchange_Rate_change_lag1",
+    "sector_qoq",
+    "sector_yoy",
+    "sector_vs_roll8",
+    "sector_qoq_lag1",
+    "sector_share",
+    "sector_share_change",
+    "relative_growth_vs_sector",
+    "target_Q1",
+    "target_Q2",
+    "target_Q3",
+    "target_Q4",
+    "company_AUTO.N0000",
+    "company_COLO.N0000",
+    "company_DIMO.N0000",
+    "company_SAML.N0000",
+    "company_UNITED.N0000"
+  ],
+  "test_target_start": "2021Q1",
+  "dev_target_end": "2020Q4",
+  "walk_forward_folds": 4,
+  "validation_window_quarters": 4,
+  "models": {
+    "xgboost": false,
+    "lightgbm": false,
+    "shap": true,
+    "time_series_candidates": true
+  },
+  "candidates": [
+    {
+      "name": "Ridge",
+      "kind": "ridge",
+      "params": {
+        "alpha": 10
+      }
+    },
+    {
+      "name": "Ridge",
+      "kind": "ridge",
+      "params": {
+        "alpha": 100
+      }
+    },
+    {
+      "name": "Lasso",
+      "kind": "lasso",
+      "params": {
+        "alpha": 0.003
+      }
+    },
+    {
+      "name": "Lasso",
+      "kind": "lasso",
+      "params": {
+        "alpha": 0.01
+      }
+    },
+    {
+      "name": "Random Forest",
+      "kind": "rf",
+      "params": {
+        "n_estimators": 120,
+        "max_depth": 5,
+        "min_samples_leaf": 3,
+        "max_features": 0.6
+      }
+    },
+    {
+      "name": "Random Forest",
+      "kind": "rf",
+      "params": {
+        "n_estimators": 120,
+        "max_depth": 8,
+        "min_samples_leaf": 3,
+        "max_features": 0.7
+      }
+    },
+    {
+      "name": "Extra Trees",
+      "kind": "extra_trees",
+      "params": {
+        "n_estimators": 120,
+        "max_depth": 5,
+        "min_samples_leaf": 3,
+        "max_features": 0.6
+      }
+    },
+    {
+      "name": "Extra Trees",
+      "kind": "extra_trees",
+      "params": {
+        "n_estimators": 120,
+        "max_depth": 8,
+        "min_samples_leaf": 3,
+        "max_features": 0.7
+      }
+    },
+    {
+      "name": "HistGradientBoosting",
+      "kind": "hist_gb",
+      "params": {
+        "max_iter": 120,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 15
+      }
+    },
+    {
+      "name": "SARIMA",
+      "kind": "ts_sarima",
+      "params": {
+        "order": [
+          0,
+          1,
+          1
+        ],
+        "seasonal_order": [
+          0,
+          1,
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "name": "ETS",
+      "kind": "ts_ets",
+      "params": {
+        "trend": true,
+        "damped_trend": true,
+        "seasonal": 4
+      }
+    },
+    {
+      "name": "BSM",
+      "kind": "ts_bsm",
+      "params": {
+        "level": "local linear trend",
+        "seasonal": 4
+      }
+    }
+  ],
+  "information_policy": "Current company fundamentals at t are assumed available; macro variables are lagged to t-1/t-4; no future target values in features.",
+  "primary_metric": "WAPE",
+  "selection_weights": {
+    "WAPE": 0.5,
+    "RMSE": 0.25,
+    "sMAPE": 0.15,
+    "Directional_Accuracy": 0.1
+  },
+  "seed": 42
+}

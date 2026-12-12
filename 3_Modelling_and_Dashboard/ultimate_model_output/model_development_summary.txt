@@ -1,0 +1,41 @@
+ULTIMATE FINANCIAL FORECASTING — EXECUTION SUMMARY
+========================================================================
+Dataset: FINAL_MODEL_READY_CLEANED_DATASET.csv
+Forecast origin: 2025Q4
+Forecast quarter: 2026Q1
+Development target end: 2020Q4
+Final test target start: 2021Q1
+
+INFORMATION CUTOFF
+Current company fundamentals at quarter t are assumed available for forecasting t+1.
+Macro variables are lagged because publication/revision dates are not present in the dataset.
+All lags/rolling features are computed within company and use only t or earlier values.
+
+MODEL SELECTION
+Walk-forward CV is performed only inside the development period.
+The strongest seasonal baseline is a guardrail: a candidate model must improve CV WAPE before being accepted.
+Candidates are 9 ML configurations and 3 per-company time-series models (SARIMA, ETS, BSM).
+Eligible candidates are ranked by 50% WAPE, 25% RMSE, 15% sMAPE and 10% direction accuracy.
+The final test window is evaluated once after selection.
+
+[Turnover] selected=Lasso
+  CV WAPE=9.5992% | baseline=SeasonalGrowthMedian5Y (10.2285%)
+  Reason: Lasso beat the strongest seasonal baseline on CV WAPE and was selected among eligible models using a transparent multi-metric rank: 50% WAPE, 25% RMSE, 15% sMAPE and 10% directional accuracy.
+  TEST WAPE=23.9082% | RMSE=311144.6768 | R2=0.7795 | Direction=88.0%
+
+[EBIT] selected=Extra Trees
+  CV WAPE=12.9762% | baseline=SeasonalGrowthMedian5Y (13.5470%)
+  Reason: Extra Trees beat the strongest seasonal baseline on CV WAPE and was selected among eligible models using a transparent multi-metric rank: 50% WAPE, 25% RMSE, 15% sMAPE and 10% directional accuracy.
+  TEST WAPE=29.2470% | RMSE=25210.8935 | R2=0.6385 | Direction=92.0%
+
+[PAT] selected=Extra Trees
+  CV WAPE=14.7139% | baseline=SeasonalGrowthMedian5Y (19.6106%)
+  Reason: Extra Trees beat the strongest seasonal baseline on CV WAPE and was selected among eligible models using a transparent multi-metric rank: 50% WAPE, 25% RMSE, 15% sMAPE and 10% directional accuracy.
+  TEST WAPE=39.8607% | RMSE=24967.1522 | R2=0.4984 | Direction=72.0%
+
+INTERVALS
+80% and 95% empirical intervals are calibrated from walk-forward OOF residuals only; test residuals are not used for calibration.
+ROBUSTNESS
+Sector-shock detection is diagnostic; final refit keeps shocks rather than deleting real economic events by default.
+LIMITATION
+If exact financial-statement publication dates are obtained, rerun a stricter lagged-financial sensitivity to verify the information cutoff.

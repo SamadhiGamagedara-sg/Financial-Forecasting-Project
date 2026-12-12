@@ -1,0 +1,20 @@
+# Core modelling (pipeline + notebook)
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4
+statsmodels>=0.14
+matplotlib>=3.8
+joblib>=1.3
+shap>=0.45            # optional: SHAP tables for tree models
+
+# Notebook
+jupyterlab>=4.0       # or: notebook>=7
+nbformat>=5.9
+
+# Dashboard
+streamlit>=1.60       # tested on 1.65
+plotly>=5.20
+openpyxl>=3.1
+pdfplumber>=0.11      # reading annual-report PDFs
+weasyprint>=60        # optional: PDF board report (falls back to HTML if missing)
